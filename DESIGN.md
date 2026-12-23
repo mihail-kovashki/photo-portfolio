@@ -154,6 +154,8 @@ is the one scroll-driven exception, and it is gone once passed.
   pages were prototyped side by side and are parked on the `landing/lab` branch (`/lab`):
   a photobook sequence, a typographic index, a "how to wander" walkthrough, contact
   strips and a highlights grid. The highlights grid repeated the wall's frames.
+- Looks front pages parked on the `looks/lab` branch (`/lab`): a shelf of photo rows, a
+  console with every look on one page, looks grouped by light, and same-frame comparison alone.
 - Intro: frames scattered at random around the welcome (read as disjointed, too small,
   and clumped on phones), and a middle row split around the text (a black box that broke
   the rows). Other intros are parked, not rejected, on the `intro/darkroom`,

@@ -6,10 +6,9 @@ import { versionName, versionSrc, type SameFrame } from "@/data/catalogue";
 // One frame, two looks, a divider between them. The divider is a native range input laid
 // over the photo, so it drags, taps and answers to the arrow keys without extra code.
 
-/** `narrow` keeps the selects at every width, for a column too tight for two rows of pills. */
-export function SameFrameViewer({ frame, look, narrow = false }: { frame: SameFrame; look?: string; narrow?: boolean }) {
+export function SameFrameViewer({ frame, look }: { frame: SameFrame; look: string }) {
   const [left, setLeft] = useState(frame.versions[0]);
-  const [right, setRight] = useState(look && look !== frame.versions[0] ? look : frame.versions[frame.versions.length - 1]);
+  const [right, setRight] = useState(look !== frame.versions[0] ? look : frame.versions[frame.versions.length - 1]);
   const [split, setSplit] = useState(50);
 
   /** Choosing what the other side shows swaps the two. */
@@ -23,33 +22,8 @@ export function SameFrameViewer({ frame, look, narrow = false }: { frame: SameFr
     }
   };
 
-  const pills = (side: "left" | "right") => {
-    const value = side === "left" ? left : right;
-    return (
-      <div className={`hidden flex-wrap gap-2 sm:flex ${side === "right" ? "justify-end" : ""}`} role="group" aria-label={`Look on the ${side}`}>
-        <span className={`w-full text-xs text-zinc-400 ${side === "right" ? "text-right" : ""}`}>{side === "left" ? "Left" : "Right"}</span>
-        {frame.versions.map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={v === value}
-            onClick={() => choose(side, v)}
-            className={`relative tap rounded-full border px-3.5 py-1.5 pointer-coarse:py-2.5 text-sm transition-colors ${
-              v === value
-                ? "border-white bg-white text-zinc-950"
-                : "border-white/20 text-zinc-200 hover:border-white/40 hover:text-white"
-            }`}
-          >
-            {versionName(v)}
-          </button>
-        ))}
-      </div>
-    );
-  };
-
-  // On a phone two rows of pills don't say which side is which; a select over each half does
   const picker = (side: "left" | "right") => (
-    <label className={`block text-xs text-zinc-400 ${narrow ? "" : "sm:hidden"}`}>
+    <label className="block text-xs text-zinc-400">
       {side === "left" ? "Left" : "Right"}
       <select
         value={side === "left" ? left : right}
@@ -70,8 +44,6 @@ export function SameFrameViewer({ frame, look, narrow = false }: { frame: SameFr
       <figcaption className="mb-4 grid grid-cols-2 gap-3">
         {picker("left")}
         {picker("right")}
-        {!narrow && pills("left")}
-        {!narrow && pills("right")}
       </figcaption>
       <div
         className="relative overflow-hidden rounded-xl bg-zinc-900 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/70"

@@ -73,20 +73,18 @@ function Beyond({ preset }: { preset: Preset }) {
   );
 }
 
-/** `full` keeps a row for every slider, so switching between presets moves dots, not rows.
-    `stacked` puts the colours under the sliders, for a narrow column. */
-export function PresetSliders({ preset, full = false, colours = true, stacked = false }: { preset: Preset; full?: boolean; colours?: boolean; stacked?: boolean }) {
+/** Every slider keeps its row, zero or not, so switching between presets moves dots, not rows. */
+export function PresetSliders({ preset }: { preset: Preset }) {
   const values = new Map(preset.settings);
-  const rows = ORDER.filter((l) => full || values.has(l));
   const wb = values.get("WB");
   return (
-    <div className={colours ? `grid gap-8 ${stacked ? "" : "lg:grid-cols-[3fr_2fr] lg:gap-14"}` : ""}>
+    <div className="grid gap-8">
       <dl className="grid gap-y-1.5">
         <div className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-3 text-sm">
           <dt className="text-zinc-400">White balance</dt>
           <dd className="col-span-2 text-right font-mono text-xs text-zinc-100">{wb ?? "as shot"}</dd>
         </div>
-        {rows.map((label) => {
+        {ORDER.map((label) => {
           const value = values.get(label) ?? "0";
           return (
             <div key={label} className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-3 text-sm">
@@ -99,37 +97,35 @@ export function PresetSliders({ preset, full = false, colours = true, stacked = 
           );
         })}
       </dl>
-      {colours && (
-        <div>
-          {preset.hsl.length > 0 && (
-            <table className="w-full self-start text-sm">
-              <caption className="pb-3 text-left text-zinc-400">Colours it moves</caption>
-              <thead>
-                <tr className="font-mono text-[11px] text-zinc-400">
-                  <th className="pb-1 text-left font-normal"><span className="sr-only">Colour</span></th>
-                  <th className="pb-1 text-right font-normal">Hue</th>
-                  <th className="pb-1 text-right font-normal">Sat</th>
-                  <th className="pb-1 text-right font-normal">Lum</th>
+      <div>
+        {preset.hsl.length > 0 && (
+          <table className="w-full self-start text-sm">
+            <caption className="pb-3 text-left text-zinc-400">Colours it moves</caption>
+            <thead>
+              <tr className="font-mono text-[11px] text-zinc-400">
+                <th className="pb-1 text-left font-normal"><span className="sr-only">Colour</span></th>
+                <th className="pb-1 text-right font-normal">Hue</th>
+                <th className="pb-1 text-right font-normal">Sat</th>
+                <th className="pb-1 text-right font-normal">Lum</th>
+              </tr>
+            </thead>
+            <tbody>
+              {preset.hsl.map(([colour, ...v]) => (
+                <tr key={colour} className="border-t border-white/10">
+                  <th className="py-1.5 text-left font-normal text-zinc-200">
+                    <span className="mr-2.5 inline-block h-2 w-2 rounded-full" style={{ background: HUES[colour] }} />
+                    {colour}
+                  </th>
+                  {v.map((n, i) => (
+                    <td key={i} className={`text-right font-mono text-xs ${n ? "text-zinc-100" : "text-zinc-400"}`}>{signed(n)}</td>
+                  ))}
                 </tr>
-              </thead>
-              <tbody>
-                {preset.hsl.map(([colour, ...v]) => (
-                  <tr key={colour} className="border-t border-white/10">
-                    <th className="py-1.5 text-left font-normal text-zinc-200">
-                      <span className="mr-2.5 inline-block h-2 w-2 rounded-full" style={{ background: HUES[colour] }} />
-                      {colour}
-                    </th>
-                    {v.map((n, i) => (
-                      <td key={i} className={`text-right font-mono text-xs ${n ? "text-zinc-100" : "text-zinc-400"}`}>{signed(n)}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          <Beyond preset={preset} />
-        </div>
-      )}
+              ))}
+            </tbody>
+          </table>
+        )}
+        <Beyond preset={preset} />
+      </div>
     </div>
   );
 }

@@ -202,8 +202,7 @@ const GRAIN: [string, string][] = [
 
 const DR = ["AUTO", "100", "200", "400"];
 
-/** `compact` packs the dials tighter, for the console where a photo sits beside them. */
-export function RecipeDials({ recipe, compact = false }: { recipe: RecipeDetails; compact?: boolean }) {
+export function RecipeDials({ recipe }: { recipe: RecipeDetails }) {
   const tone = numberStops(-2, 4, true);
   const nine = numberStops(-4, 4);
   const clarity = numberStops(-5, 5);
@@ -249,7 +248,7 @@ export function RecipeDials({ recipe, compact = false }: { recipe: RecipeDetails
     push({ name: "Noise reduction", readout: signed(recipe.noiseReduction), stops: nine.stops, selected: nine.indexOf(recipe.noiseReduction), rest: nine.indexOf(0), step: 28 });
 
   return (
-    <div className={`grid ${compact ? "grid-cols-3 sm:grid-cols-4 gap-1.5 sm:gap-2" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2.5 sm:gap-3"}`}>
+    <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 sm:gap-2">
       {/* Shared by every dial's centre cap */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>

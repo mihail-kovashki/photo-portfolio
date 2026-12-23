@@ -204,7 +204,7 @@ function Comparison({ look }: { look: LookEntry }) {
         Drag across the photo. Each preset is shown as it lands, with nothing adjusted after
         {hasCamera ? "; the camera JPEG is what the X-T5 made of the same shot." : "."}
       </p>
-      <SameFrameViewer key={`${look.id}-${frame.id}`} frame={frame} look={look.id} narrow />
+      <SameFrameViewer key={`${look.id}-${frame.id}`} frame={frame} look={look.id} />
       {frames.length > 1 && (
         <div className="mt-4 grid grid-cols-4 gap-2" role="group" aria-label="Frame">
           {frames.map((f) => (
@@ -301,10 +301,10 @@ export function LookPage({ lookId }: { lookId: string }) {
             </div>
 
             <div className="order-4 min-w-0 lg:mt-7">
-              {look.recipe && <RecipeDials recipe={look.recipe} compact />}
+              {look.recipe && <RecipeDials recipe={look.recipe} />}
               {look.preset && (
                 <div>
-                  <PresetSliders preset={look.preset} full stacked />
+                  <PresetSliders preset={look.preset} />
                   <p className="mt-6 max-w-xl text-sm leading-relaxed text-zinc-400">
                     A starting point. Each photo is adjusted from here; its details show what changed.
                   </p>

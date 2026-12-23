@@ -29,8 +29,12 @@ let finishActive: (() => void) | null = null;
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const thumbFor = (photoId: string) =>
-  document.querySelector<HTMLElement>(`[data-photo-thumb="${CSS.escape(photoId)}"]`);
+// A look's page shows some photos twice, large at the top and again in the grid: the one
+// on screen is the one meant
+function thumbFor(photoId: string) {
+  const all = [...document.querySelectorAll<HTMLElement>(`[data-photo-thumb="${CSS.escape(photoId)}"]`)];
+  return all.find((el) => isOnScreen(toRect(el.getBoundingClientRect()))) ?? all[0] ?? null;
+}
 
 const lightboxImageFor = (photoId: string) =>
   document.querySelector<HTMLImageElement>(`img[data-lightbox-image="${CSS.escape(photoId)}"]`);

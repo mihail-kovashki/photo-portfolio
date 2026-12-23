@@ -20,7 +20,9 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Photo } from "@/data/photos";
-import { lookOf, recipeSettings, hasRecipePage, recipePath } from "@/data/looks";
+import { lookOf, recipeSettings, recipePath } from "@/data/looks";
+import { findFilm, findLook, lookPath } from "@/data/catalogue";
+import { ChangeSliders } from "@/components/looks/PresetSliders";
 import { formatSeasonYear, shortLensName, exposureSummary } from "@/lib/utils";
 import { useBodyScrollLock, useDialogFocus } from "@/lib/dialog";
 import { morphIntoLightbox, morphIntoGrid } from "@/lib/photoMorph";
@@ -482,7 +484,12 @@ export function Lightbox({ photo, photos, onClose, onNavigate }: LightboxProps) 
 
   const displayTitle = photo ? photo.title || photo.placeName : "";
   const look = photo ? lookOf(photo) : undefined;
+  const start = look?.kind === "edit" ? look.edit.start : undefined;
+  const startLook = start && findLook(start.preset);
   const pathname = usePathname();
+  // A film simulation has a page of its own; Adobe's profiles don't
+  const film = look?.kind === "edit" ? findFilm(look.edit.base) : undefined;
+  const filmPath = film && lookPath(film.id);
 
   // The early return lives inside AnimatePresence so the closing fade can play
   return (
@@ -728,9 +735,9 @@ export function Lightbox({ photo, photos, onClose, onNavigate }: LightboxProps) 
                           }`}
                         >
                           <SlidersHorizontal className={`w-3.5 h-3.5 ${showLook ? "text-zinc-700" : "text-[#e59866]"}`} />
-                          <span>{look.name}</span>
+                          <span>{startLook?.name ?? look.name}</span>
                           <span className={showLook ? "text-zinc-600" : "text-zinc-400"}>
-                            {look.kind === "recipe" ? "recipe" : "edit"}
+                            {look.kind === "recipe" ? "recipe" : startLook ? "preset" : "edit"}
                           </span>
                           <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showLook ? "rotate-180" : ""}`} />
                         </button>
@@ -810,6 +817,25 @@ export function Lightbox({ photo, photos, onClose, onNavigate }: LightboxProps) 
                     id="lightbox-look"
                     className="pt-2 sm:pt-2.5 landscape-compact-recipe border-t border-white/10 flex flex-col gap-1.5 sm:gap-2"
                   >
+                    {start && startLook ? (
+                      <>
+                        <p className="text-sm text-zinc-300">
+                          Started from{" "}
+                          {pathname === lookPath(startLook.id) ? (
+                            <span className="text-white">{startLook.name}</span>
+                          ) : (
+                            <Link href={lookPath(startLook.id)} className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                              {startLook.name}
+                            </Link>
+                          )}
+                          {start.amount !== 100 && ` at ${start.amount}%`}
+                          {start.changes.length ? ", then:" : " and left there."}
+                        </p>
+                        <div className="max-h-[24svh] overflow-y-auto touch-pan-y">
+                          <ChangeSliders start={start} />
+                        </div>
+                      </>
+                    ) : (
                     <p className="flex flex-wrap items-baseline gap-x-2.5 sm:gap-x-3.5 gap-y-0.5 sm:gap-y-1 text-[10.5px] sm:text-xs font-mono text-zinc-400">
                       <span className="text-[#e59866] uppercase tracking-wider text-[9px] sm:text-[10px] font-semibold">
                         {look.kind === "recipe" ? "In camera" : "Lightroom"}
@@ -822,7 +848,11 @@ export function Lightbox({ photo, photos, onClose, onNavigate }: LightboxProps) 
                         ))
                       ) : (
                         <>
-                          <span className="text-zinc-100">{look.edit.base}</span>
+                          {filmPath && pathname !== filmPath ? (
+                            <Link href={filmPath} className="relative tap text-zinc-100 underline decoration-white/40 underline-offset-4 hover:decoration-white">{look.edit.base}</Link>
+                          ) : (
+                            <span className="text-zinc-100">{look.edit.base}</span>
+                          )}
                           {look.edit.settings.map(([label, value]) => (
                             <span key={label}>
                               {label} <span className="text-zinc-100">{value}</span>
@@ -834,7 +864,8 @@ export function Lightbox({ photo, photos, onClose, onNavigate }: LightboxProps) 
                         </>
                       )}
                     </p>
-                    {look.kind === "recipe" && hasRecipePage(look.recipe) && pathname !== recipePath(look.recipe.id) ? (
+                    )}
+                    {look.kind === "recipe" && look.recipe && findLook(look.recipe.id) && pathname !== recipePath(look.recipe.id) && (
                       <Link
                         href={recipePath(look.recipe.id)}
                         className="self-start inline-flex items-center gap-1.5 text-sm text-zinc-200 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
@@ -842,11 +873,7 @@ export function Lightbox({ photo, photos, onClose, onNavigate }: LightboxProps) 
                         The recipe, dial by dial, and all its photos
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                    ) : look.kind === "edit" ? (
-                      <span className="text-[10px] sm:text-[11px] font-mono text-zinc-500">
-                        Read from the export&apos;s develop settings; only what moved from a fresh import
-                      </span>
-                    ) : null}
+                    )}
                   </div>
                 )}
               </div>

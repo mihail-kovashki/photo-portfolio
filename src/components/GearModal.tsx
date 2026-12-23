@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Camera, Aperture, Layers, Cpu, Github, Instagram, Mail } from "lucide-react";
+import { ArrowRight, X, Camera, Aperture, Layers, Cpu, Github, Instagram, Mail } from "lucide-react";
 import { useBodyScrollLock, useDialogFocus } from "@/lib/dialog";
 
 interface GearModalProps {
@@ -135,6 +136,14 @@ export function GearModal({ isOpen, onClose }: GearModalProps) {
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light">
                 Most of my work begins as RAW developed in Lightroom Classic, always using Fujifilm&apos;s film simulations as the creative baseline—choosing whichever profile fits the mood of the scene. Lately, I&apos;ve also been leaning more into straight-out-of-camera (SOOC) JPEGs using custom film recipes, which grounds the process and keeps me present in the moment.
               </p>
+              <Link
+                href="/looks"
+                onClick={onClose}
+                className="relative tap mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 pointer-coarse:py-2.5 text-sm text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
+              >
+                See every look and its settings
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
             {/* Web Architecture & Stack */}

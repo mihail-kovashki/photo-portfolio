@@ -17,6 +17,7 @@
 import fs from "fs";
 import path from "path";
 import os from "os";
+import { fileURLToPath } from "url";
 import { exiftool } from "exiftool-vendored";
 
 const PHOTOS_FILE = path.resolve("src/data/photos.json");
@@ -28,7 +29,9 @@ const option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split("="
 const ids = args.filter((a) => !a.startsWith("--"));
 const sourceRoot = (option("source") ?? "~/Pictures/portfolio-source").replace(/^~/, os.homedir());
 
-if (!flag("all") && ids.length === 0) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain && !flag("all") && ids.length === 0) {
   console.error("Usage: node scripts/looks.mjs <photo-id>... | --all [--dry] [--source=<dir>]");
   process.exit(1);
 }
@@ -36,8 +39,8 @@ if (!flag("all") && ids.length === 0) {
 // ---- Formatting -------------------------------------------------------------------
 
 const MINUS = "−";
-const num = (v) => (v === undefined || v === null || v === "" ? 0 : Number(String(v).replace(/^\+/, "")));
-const signed = (n, digits = 0) => {
+export const num = (v) => (v === undefined || v === null || v === "" ? 0 : Number(String(v).replace(/^\+/, "")));
+export const signed = (n, digits = 0) => {
   const s = Math.abs(n).toFixed(digits);
   return n > 0 ? `+${s}` : n < 0 ? `${MINUS}${s}` : s;
 };
@@ -61,7 +64,7 @@ const profileName = (p) => PROFILE_NAMES[p] ?? String(p ?? "").replace(/^Camera 
 const list = (v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
 // The global sliders in Lightroom's panel order. All default to 0 on a fresh import.
-const SLIDERS = [
+export const SLIDERS = [
   ["Exposure", "Exposure2012", 2],
   ["Contrast", "Contrast2012"],
   ["Highlights", "Highlights2012"],
@@ -75,7 +78,7 @@ const SLIDERS = [
   ["Saturation", "Saturation"],
 ];
 
-const HSL_COLOURS = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"];
+export const HSL_COLOURS = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"];
 
 function isLinearCurve(points) {
   const p = list(points).map((s) => String(s).replace(/\s/g, ""));
@@ -87,8 +90,11 @@ export function lookFromXmp(x) {
   if (x.ProcessVersion === undefined) return undefined;
 
   // What the edit is built on: the profile, plus a creative profile layered over it
-  const base = [profileName(x.CameraProfile)];
-  if (x.LookName) {
+  // A film simulation can also come as a creative profile ("Camera CLASSIC Neg" over
+  // Provia); then it replaces the camera profile rather than adding to it.
+  const isSimulation = String(x.LookName ?? "").startsWith("Camera ");
+  const base = [profileName(isSimulation ? x.LookName : x.CameraProfile)];
+  if (x.LookName && !isSimulation) {
     const amount = x.LookAmount !== undefined && num(x.LookAmount) !== 1 ? ` ${Math.round(num(x.LookAmount) * 100)}%` : "";
     base.push(`${profileName(x.LookName)}${amount}`);
   }
@@ -139,6 +145,7 @@ export const lookLine = (look) =>
 
 // ---- Matching photos to exports ---------------------------------------------------
 
+async function main() {
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
@@ -197,3 +204,6 @@ if (!flag("dry")) {
 }
 console.error(`${wanted.length - missing.length} of ${wanted.length} matched to an export with develop settings`);
 if (missing.length) console.error(`No develop settings found for: ${missing.join(", ")}`);
+}
+
+if (isMain) await main();

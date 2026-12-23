@@ -5,12 +5,14 @@
 
 import recipesJson from "./recipes.json";
 import looksJson from "./looks.json";
-import { photos, type Photo, type RecipeDetails } from "./photos";
+import { type Photo, type RecipeDetails } from "./photos";
 
 export interface Recipe extends RecipeDetails {
   id: string;
   name: string;
   source?: string;
+  /** Worked out by me, not taken from anyone. */
+  userCustom?: boolean;
   /** The recipe's own page at its source, for the credit. */
   sourceUrl?: string;
 }
@@ -23,20 +25,22 @@ export interface EditLook {
   settings: [string, string][];
   /** Named, not spelled out: "Tone curve", "HSL: orange, blue", "2 masks: sky". */
   more: string[];
+  /** The Lightroom preset the edit started from, and what moved after it (scripts/presets.mjs). */
+  start?: {
+    preset: string;
+    /** The preset's Amount slider, in percent. */
+    amount: number;
+    /** Read from Lightroom's history, or matched on the colour settings the export carries. */
+    via: "history" | "match";
+    /** [slider, the preset's value, the final value] */
+    changes: [string, string, string][];
+  };
 }
 
 export const recipes = recipesJson as Recipe[];
 const editLooks = looksJson as unknown as Record<string, EditLook>;
 
-/**
- * Recipes with a page so far. Prototype: one page, for the most-used recipe. The full
- * version gives every recipe with enough photos a page.
- */
-const RECIPE_PAGES = new Set(["kodak-portra-800-v3"]);
-
-export const recipePages = recipes.filter((r) => RECIPE_PAGES.has(r.id));
-
-export const recipePath = (id: string) => `/recipes/${id}`;
+export const recipePath = (id: string) => `/looks/${id}`;
 
 export function findRecipe(id: string): Recipe | undefined {
   return recipes.find((r) => r.id === id);
@@ -49,13 +53,8 @@ export function recipeOf(photo: Photo): Recipe | undefined {
   return recipes.find((r) => r.name === name);
 }
 
-export function photosWithRecipe(id: string): Photo[] {
-  return photos.filter((p) => recipeOf(p)?.id === id);
-}
-
-export function hasRecipePage(recipe: Recipe | undefined): recipe is Recipe {
-  return recipe !== undefined && RECIPE_PAGES.has(recipe.id);
-}
+/** A RAW edit's develop settings, when its export carried them. */
+export const editOf = (photo: Photo): EditLook | undefined => editLooks[photo.id];
 
 export type Look =
   | { kind: "recipe"; name: string; recipe?: Recipe; details: RecipeDetails }

@@ -39,6 +39,21 @@ It is the expert path, so it stays out of the default view (`src/data/looks.ts`)
 - **Edit looks** come from the export's XMP (`scripts/looks.mjs`): only values that moved
   from a fresh import, the rest (curves, HSL, masks) named, not spelled out.
 
+## Looks pages
+
+On trial (`/looks`, not indexed). The expert path: reached from Camera & Setup and the
+lightbox's details, never from the header or a thumbnail.
+
+- **`/looks` is a family tree** (`src/components/looks/LooksIndex.tsx`): film simulations
+  are the roots, camera recipes and Lightroom presets hang off the one they're built on.
+  The most used look of each root gets three large photos, the rest a row of small ones.
+  "Edited by hand" is always the last branch.
+- **`/looks/<id>` is a console** (`LookPage.tsx`): a photo beside the dials or sliders that
+  made it. Choosing another look of the same kind swaps the page in place, so the same
+  dials turn to the new values.
+- **The same frame, another look** follows where there are renders: a divider dragged
+  between the preset as it lands and its neighbours, or the camera JPEG.
+
 ## Palette
 
 Dark only (`color-scheme: dark`), so photos read against a neutral ground.

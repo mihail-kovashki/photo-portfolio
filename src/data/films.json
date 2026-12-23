@@ -1,0 +1,94 @@
+[
+  {
+    "id": "provia",
+    "name": "Provia",
+    "character": "The all-round default: clear skies, lively greens and believable skin, with a tone curve that suits almost anything.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/provia/"
+  },
+  {
+    "id": "velvia",
+    "name": "Velvia",
+    "character": "The loud one, with dense shadows and heavily saturated colour that favours landscapes and foliage.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/velvia/"
+  },
+  {
+    "id": "astia",
+    "name": "Astia",
+    "character": "Keeps colour rich while easing the step from light to dark, which flatters faces in harsh sun.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/astia/"
+  },
+  {
+    "id": "classic-chrome",
+    "name": "Classic Chrome",
+    "character": "Quiet, low-saturation colour with firm shadows and little magenta, recalling old magazine reportage rather than any one film.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/classic-chrome/",
+    "since": "September 2014"
+  },
+  {
+    "id": "reala-ace",
+    "name": "Reala Ace",
+    "character": "True-to-life colour that calms down as subjects get more saturated, paired with crisp highlights and deep shadows.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/reala-ace/",
+    "since": "GFX100 II"
+  },
+  {
+    "id": "pro-neg-hi",
+    "name": "Pro Neg Hi",
+    "character": "A portrait negative look with extra contrast, giving faces some shape when the light is flat or uncontrolled.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/pro-neg-hi/"
+  },
+  {
+    "id": "pro-neg-std",
+    "name": "Pro Neg Std",
+    "character": "The gentlest portrait look, with soft tones and restrained colour that rely on well-set lighting.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/pro-neg-std/"
+  },
+  {
+    "id": "classic-neg",
+    "name": "Classic Neg",
+    "character": "Family-album print colour: hard contrast, greenish-cyan shadows and magenta-leaning highlights.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/classic-neg/",
+    "since": "X-Pro3"
+  },
+  {
+    "id": "nostalgic-neg",
+    "name": "Nostalgic Neg",
+    "character": "Warm amber runs through the picture and shadows stay rich, in the spirit of 1970s American colour photography.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/nostalgic-neg/",
+    "since": "GFX100S, 2021"
+  },
+  {
+    "id": "eterna",
+    "name": "Eterna",
+    "character": "A flat, subdued cinema look that leaves plenty of room for grading afterwards.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/eterna/",
+    "since": "X-H1"
+  },
+  {
+    "id": "eterna-bleach-bypass",
+    "name": "Eterna Bleach Bypass",
+    "character": "Drained colour with steep contrast, cold and slightly unreal, after the lab trick of leaving silver in the film.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/eterna-bleach-bypass/",
+    "since": "X-T4"
+  },
+  {
+    "id": "acros",
+    "name": "Acros",
+    "character": "Fine-textured black and white with deep blacks, gentle greys and grain that shifts with brightness.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/acros/",
+    "since": "X-Pro2, 2016"
+  },
+  {
+    "id": "monochrome",
+    "name": "Monochrome",
+    "character": "Provia with the colour removed: a smooth, cleanly digital black and white.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/monochrome/",
+    "since": "FinePix F700, 2003, then called \"B&W\""
+  },
+  {
+    "id": "sepia",
+    "name": "Sepia",
+    "character": "A warm, reddish-brown single tone that is strongest in the midtones, like an ageing print.",
+    "url": "https://www.fujifilm-x.com/global/products/film-simulation/sepia/"
+  }
+]

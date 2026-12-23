@@ -1,0 +1,1293 @@
+[
+  {
+    "id": "beijing-lantern",
+    "name": "Beijing Lantern",
+    "group": "Beijing",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Exposure",
+        "+0.10"
+      ],
+      [
+        "Contrast",
+        "+5"
+      ],
+      [
+        "Highlights",
+        "−45"
+      ],
+      [
+        "Shadows",
+        "+22"
+      ],
+      [
+        "Whites",
+        "−10"
+      ],
+      [
+        "Blacks",
+        "−5"
+      ],
+      [
+        "Clarity",
+        "+5"
+      ],
+      [
+        "Vibrance",
+        "+5"
+      ],
+      [
+        "Vignette",
+        "−10"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        -3,
+        0,
+        0
+      ],
+      [
+        "Orange",
+        -5,
+        -5,
+        0
+      ],
+      [
+        "Yellow",
+        -10,
+        -15,
+        0
+      ],
+      [
+        "Green",
+        10,
+        -30,
+        -10
+      ],
+      [
+        "Aqua",
+        0,
+        -15,
+        0
+      ],
+      [
+        "Blue",
+        5,
+        10,
+        -5
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: red, orange, yellow, green, aqua, blue"
+    ]
+  },
+  {
+    "id": "beijing-haze",
+    "name": "Beijing Haze",
+    "group": "Beijing",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Contrast",
+        "+10"
+      ],
+      [
+        "Highlights",
+        "−60"
+      ],
+      [
+        "Shadows",
+        "+15"
+      ],
+      [
+        "Whites",
+        "−5"
+      ],
+      [
+        "Blacks",
+        "−10"
+      ],
+      [
+        "Texture",
+        "+5"
+      ],
+      [
+        "Clarity",
+        "+5"
+      ],
+      [
+        "Dehaze",
+        "+15"
+      ],
+      [
+        "Vignette",
+        "−10"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        0,
+        5,
+        0
+      ],
+      [
+        "Orange",
+        0,
+        5,
+        -5
+      ],
+      [
+        "Yellow",
+        0,
+        5,
+        -5
+      ],
+      [
+        "Aqua",
+        0,
+        5,
+        -5
+      ],
+      [
+        "Blue",
+        0,
+        10,
+        -15
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: red, orange, yellow, aqua, blue"
+    ]
+  },
+  {
+    "id": "beijing-cobalt",
+    "name": "Beijing Cobalt",
+    "group": "Beijing",
+    "base": "Classic Neg",
+    "settings": [
+      [
+        "Exposure",
+        "+0.10"
+      ],
+      [
+        "Contrast",
+        "+12"
+      ],
+      [
+        "Highlights",
+        "−15"
+      ],
+      [
+        "Shadows",
+        "+8"
+      ],
+      [
+        "Whites",
+        "+5"
+      ],
+      [
+        "Blacks",
+        "−6"
+      ],
+      [
+        "Clarity",
+        "−8"
+      ],
+      [
+        "Saturation",
+        "+8"
+      ],
+      [
+        "Vignette",
+        "−15"
+      ],
+      [
+        "Grain",
+        "40"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        -5,
+        5,
+        -10
+      ],
+      [
+        "Orange",
+        0,
+        0,
+        -8
+      ],
+      [
+        "Yellow",
+        0,
+        -5,
+        -8
+      ],
+      [
+        "Green",
+        12,
+        -20,
+        -5
+      ],
+      [
+        "Aqua",
+        8,
+        10,
+        -8
+      ],
+      [
+        "Blue",
+        8,
+        30,
+        -18
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        215,
+        5
+      ],
+      "highlight": [
+        40,
+        6
+      ]
+    },
+    "more": [
+      "HSL: red, orange, yellow, green, aqua, blue",
+      "Colour grading"
+    ]
+  },
+  {
+    "id": "beijing-glaze",
+    "name": "Beijing Glaze",
+    "group": "Beijing",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Exposure",
+        "+0.15"
+      ],
+      [
+        "Contrast",
+        "+5"
+      ],
+      [
+        "Highlights",
+        "−35"
+      ],
+      [
+        "Shadows",
+        "+25"
+      ],
+      [
+        "Whites",
+        "−5"
+      ],
+      [
+        "Texture",
+        "+5"
+      ],
+      [
+        "Clarity",
+        "+3"
+      ],
+      [
+        "Dehaze",
+        "+5"
+      ],
+      [
+        "Vibrance",
+        "+5"
+      ],
+      [
+        "Vignette",
+        "−8"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        3,
+        5,
+        0
+      ],
+      [
+        "Orange",
+        0,
+        3,
+        -3
+      ],
+      [
+        "Yellow",
+        -6,
+        5,
+        -3
+      ],
+      [
+        "Green",
+        5,
+        -12,
+        -5
+      ],
+      [
+        "Aqua",
+        0,
+        8,
+        0
+      ],
+      [
+        "Blue",
+        3,
+        5,
+        -6
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: red, orange, yellow, green, aqua, blue"
+    ]
+  },
+  {
+    "id": "beijing-ink",
+    "name": "Beijing Ink",
+    "group": "Beijing",
+    "base": "Acros + B&W",
+    "settings": [
+      [
+        "Exposure",
+        "+0.15"
+      ],
+      [
+        "Contrast",
+        "+5"
+      ],
+      [
+        "Highlights",
+        "−20"
+      ],
+      [
+        "Shadows",
+        "+25"
+      ],
+      [
+        "Whites",
+        "+15"
+      ],
+      [
+        "Blacks",
+        "−10"
+      ],
+      [
+        "Texture",
+        "+10"
+      ],
+      [
+        "Clarity",
+        "−10"
+      ],
+      [
+        "Dehaze",
+        "+8"
+      ],
+      [
+        "Vignette",
+        "−12"
+      ],
+      [
+        "Grain",
+        "25"
+      ]
+    ],
+    "hsl": [],
+    "grade": {
+      "shadow": [
+        215,
+        0
+      ],
+      "highlight": [
+        42,
+        5
+      ]
+    },
+    "more": [
+      "Colour grading"
+    ]
+  },
+  {
+    "id": "kyoto-momiji",
+    "name": "Kyoto Momiji",
+    "group": "Kyoto",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Exposure",
+        "+0.25"
+      ],
+      [
+        "Contrast",
+        "+5"
+      ],
+      [
+        "Highlights",
+        "−40"
+      ],
+      [
+        "Shadows",
+        "+25"
+      ],
+      [
+        "Whites",
+        "−15"
+      ],
+      [
+        "Blacks",
+        "−8"
+      ],
+      [
+        "Clarity",
+        "+5"
+      ],
+      [
+        "Vibrance",
+        "+5"
+      ],
+      [
+        "Vignette",
+        "−15"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        0,
+        5,
+        0
+      ],
+      [
+        "Yellow",
+        -5,
+        -5,
+        0
+      ],
+      [
+        "Green",
+        10,
+        -10,
+        -10
+      ],
+      [
+        "Aqua",
+        0,
+        -10,
+        0
+      ],
+      [
+        "Blue",
+        0,
+        -10,
+        0
+      ],
+      [
+        "Purple",
+        10,
+        -10,
+        0
+      ],
+      [
+        "Magenta",
+        0,
+        5,
+        0
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: red, yellow, green, aqua, blue, purple, magenta"
+    ]
+  },
+  {
+    "id": "beijing-800t",
+    "name": "Beijing 800T",
+    "group": "Beijing",
+    "base": "Classic Chrome",
+    "settings": [
+      [
+        "WB",
+        "3900K +12"
+      ],
+      [
+        "Exposure",
+        "+0.20"
+      ],
+      [
+        "Contrast",
+        "+5"
+      ],
+      [
+        "Highlights",
+        "−30"
+      ],
+      [
+        "Shadows",
+        "+12"
+      ],
+      [
+        "Whites",
+        "−5"
+      ],
+      [
+        "Texture",
+        "−10"
+      ],
+      [
+        "Clarity",
+        "−15"
+      ],
+      [
+        "Saturation",
+        "+5"
+      ],
+      [
+        "Vignette",
+        "−15"
+      ],
+      [
+        "Grain",
+        "45"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        -8,
+        10,
+        0
+      ],
+      [
+        "Orange",
+        -5,
+        -5,
+        0
+      ],
+      [
+        "Yellow",
+        -5,
+        -15,
+        0
+      ],
+      [
+        "Green",
+        25,
+        -20,
+        -10
+      ],
+      [
+        "Aqua",
+        -5,
+        10,
+        0
+      ],
+      [
+        "Blue",
+        -3,
+        -5,
+        0
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        200,
+        7
+      ],
+      "highlight": [
+        15,
+        16
+      ]
+    },
+    "more": [
+      "Tone curve",
+      "HSL: red, orange, yellow, green, aqua, blue",
+      "Colour grading"
+    ]
+  },
+  {
+    "id": "beijing-ridges",
+    "name": "Beijing Ridges",
+    "group": "Beijing",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Highlights",
+        "−40"
+      ],
+      [
+        "Shadows",
+        "+30"
+      ],
+      [
+        "Whites",
+        "−8"
+      ],
+      [
+        "Dehaze",
+        "+15"
+      ],
+      [
+        "Vibrance",
+        "+10"
+      ],
+      [
+        "Vignette",
+        "−15"
+      ]
+    ],
+    "hsl": [
+      [
+        "Orange",
+        0,
+        10,
+        0
+      ],
+      [
+        "Yellow",
+        -7,
+        12,
+        0
+      ],
+      [
+        "Green",
+        -14,
+        -15,
+        -8
+      ],
+      [
+        "Aqua",
+        0,
+        -12,
+        0
+      ],
+      [
+        "Blue",
+        0,
+        -10,
+        0
+      ],
+      [
+        "Magenta",
+        0,
+        5,
+        0
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: orange, yellow, green, aqua, blue, magenta"
+    ]
+  },
+  {
+    "id": "beijing-mist",
+    "name": "Beijing Mist",
+    "group": "Beijing",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Contrast",
+        "−5"
+      ],
+      [
+        "Highlights",
+        "−30"
+      ],
+      [
+        "Shadows",
+        "+20"
+      ],
+      [
+        "Whites",
+        "−5"
+      ],
+      [
+        "Blacks",
+        "+5"
+      ],
+      [
+        "Clarity",
+        "−5"
+      ],
+      [
+        "Dehaze",
+        "+5"
+      ],
+      [
+        "Vignette",
+        "−15"
+      ]
+    ],
+    "hsl": [
+      [
+        "Yellow",
+        -5,
+        10,
+        0
+      ],
+      [
+        "Green",
+        -10,
+        -15,
+        -5
+      ],
+      [
+        "Aqua",
+        0,
+        -10,
+        0
+      ],
+      [
+        "Blue",
+        0,
+        -10,
+        0
+      ],
+      [
+        "Magenta",
+        0,
+        5,
+        0
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: yellow, green, aqua, blue, magenta"
+    ]
+  },
+  {
+    "id": "beijing-souvenir",
+    "name": "Beijing Souvenir",
+    "group": "Beijing",
+    "base": "Nostalgic Neg",
+    "settings": [
+      [
+        "Exposure",
+        "+0.10"
+      ],
+      [
+        "Contrast",
+        "−10"
+      ],
+      [
+        "Highlights",
+        "−40"
+      ],
+      [
+        "Shadows",
+        "+25"
+      ],
+      [
+        "Whites",
+        "−10"
+      ],
+      [
+        "Texture",
+        "−5"
+      ],
+      [
+        "Clarity",
+        "−10"
+      ],
+      [
+        "Saturation",
+        "−5"
+      ],
+      [
+        "Vignette",
+        "−12"
+      ],
+      [
+        "Grain",
+        "30"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        -12,
+        0,
+        0
+      ],
+      [
+        "Orange",
+        -3,
+        5,
+        0
+      ],
+      [
+        "Yellow",
+        -8,
+        -15,
+        0
+      ],
+      [
+        "Green",
+        15,
+        -25,
+        -5
+      ],
+      [
+        "Aqua",
+        -10,
+        -20,
+        0
+      ],
+      [
+        "Blue",
+        -5,
+        -15,
+        5
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        200,
+        10
+      ],
+      "highlight": [
+        45,
+        8
+      ]
+    },
+    "more": [
+      "Tone curve",
+      "HSL: red, orange, yellow, green, aqua, blue",
+      "Colour grading"
+    ]
+  },
+  {
+    "id": "kyoto-yoru",
+    "name": "Kyoto Yoru",
+    "group": "Kyoto",
+    "base": "Classic Chrome",
+    "settings": [
+      [
+        "Exposure",
+        "+0.20"
+      ],
+      [
+        "Contrast",
+        "−10"
+      ],
+      [
+        "Highlights",
+        "−35"
+      ],
+      [
+        "Shadows",
+        "+20"
+      ],
+      [
+        "Whites",
+        "−10"
+      ],
+      [
+        "Clarity",
+        "−5"
+      ],
+      [
+        "Saturation",
+        "−5"
+      ],
+      [
+        "Vignette",
+        "−15"
+      ],
+      [
+        "Grain",
+        "15"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        0,
+        5,
+        0
+      ],
+      [
+        "Orange",
+        -3,
+        10,
+        5
+      ],
+      [
+        "Yellow",
+        -10,
+        -15,
+        0
+      ],
+      [
+        "Green",
+        30,
+        -50,
+        -30
+      ],
+      [
+        "Aqua",
+        -5,
+        -30,
+        0
+      ],
+      [
+        "Blue",
+        -8,
+        -25,
+        -10
+      ],
+      [
+        "Purple",
+        0,
+        -40,
+        0
+      ],
+      [
+        "Magenta",
+        0,
+        -40,
+        0
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        210,
+        10
+      ],
+      "highlight": [
+        38,
+        16
+      ]
+    },
+    "more": [
+      "Tone curve",
+      "HSL: red, orange, yellow, green, aqua, blue, purple, magenta",
+      "Colour grading"
+    ]
+  },
+  {
+    "id": "madeira-levada",
+    "name": "Madeira Levada",
+    "group": "Madeira",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Contrast",
+        "+5"
+      ],
+      [
+        "Highlights",
+        "−70"
+      ],
+      [
+        "Shadows",
+        "+40"
+      ],
+      [
+        "Whites",
+        "+10"
+      ],
+      [
+        "Blacks",
+        "−20"
+      ],
+      [
+        "Texture",
+        "+10"
+      ],
+      [
+        "Clarity",
+        "+5"
+      ],
+      [
+        "Vignette",
+        "−22"
+      ]
+    ],
+    "hsl": [
+      [
+        "Orange",
+        0,
+        5,
+        0
+      ],
+      [
+        "Yellow",
+        10,
+        -15,
+        -10
+      ],
+      [
+        "Green",
+        0,
+        -10,
+        -10
+      ],
+      [
+        "Aqua",
+        0,
+        -20,
+        0
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        170,
+        5
+      ],
+      "highlight": [
+        50,
+        8
+      ]
+    },
+    "more": [
+      "HSL: orange, yellow, green, aqua",
+      "Colour grading"
+    ]
+  },
+  {
+    "id": "beijing-wall",
+    "name": "Beijing Wall",
+    "group": "Beijing",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Exposure",
+        "+0.10"
+      ],
+      [
+        "Contrast",
+        "+5"
+      ],
+      [
+        "Highlights",
+        "−35"
+      ],
+      [
+        "Shadows",
+        "+25"
+      ],
+      [
+        "Whites",
+        "−3"
+      ],
+      [
+        "Texture",
+        "+5"
+      ],
+      [
+        "Clarity",
+        "+3"
+      ],
+      [
+        "Dehaze",
+        "+8"
+      ],
+      [
+        "Vibrance",
+        "+8"
+      ],
+      [
+        "Vignette",
+        "−8"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        0,
+        5,
+        0
+      ],
+      [
+        "Orange",
+        0,
+        8,
+        -3
+      ],
+      [
+        "Yellow",
+        -5,
+        5,
+        0
+      ],
+      [
+        "Green",
+        -10,
+        -10,
+        -5
+      ],
+      [
+        "Aqua",
+        0,
+        -5,
+        0
+      ],
+      [
+        "Blue",
+        0,
+        5,
+        -8
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: red, orange, yellow, green, aqua, blue"
+    ]
+  },
+  {
+    "id": "madeira-santana",
+    "name": "Madeira Santana",
+    "group": "Madeira",
+    "base": "Reala Ace",
+    "settings": [
+      [
+        "Contrast",
+        "+10"
+      ],
+      [
+        "Highlights",
+        "−80"
+      ],
+      [
+        "Shadows",
+        "+10"
+      ],
+      [
+        "Whites",
+        "+15"
+      ],
+      [
+        "Blacks",
+        "−15"
+      ],
+      [
+        "Texture",
+        "+5"
+      ],
+      [
+        "Clarity",
+        "+5"
+      ],
+      [
+        "Vignette",
+        "−10"
+      ]
+    ],
+    "hsl": [
+      [
+        "Red",
+        0,
+        5,
+        -5
+      ],
+      [
+        "Orange",
+        0,
+        -5,
+        0
+      ],
+      [
+        "Green",
+        0,
+        -10,
+        0
+      ],
+      [
+        "Blue",
+        0,
+        10,
+        -5
+      ]
+    ],
+    "grade": {
+      "shadow": [
+        0,
+        0
+      ],
+      "highlight": [
+        0,
+        0
+      ]
+    },
+    "more": [
+      "HSL: red, orange, green, blue"
+    ]
+  }
+]

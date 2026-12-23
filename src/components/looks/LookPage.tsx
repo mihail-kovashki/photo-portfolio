@@ -254,7 +254,7 @@ export function LookPage({ lookId }: { lookId: string }) {
     look.kind === "film"
       ? { url: look.film.url, text: `${look.name} at Fujifilm` }
       : look.recipe?.sourceUrl
-        ? { url: look.recipe.sourceUrl, text: `Recipe from ${look.recipe.source}` }
+        ? { url: look.recipe.sourceUrl, text: `${look.recipe.variation ? "Original recipe at" : "Recipe from"} ${look.recipe.source}` }
         : undefined;
 
   return (
@@ -283,6 +283,7 @@ export function LookPage({ lookId }: { lookId: string }) {
               </p>
               <h1 className="mt-1 font-serif text-4xl tracking-tight text-white sm:text-5xl">{look.name}</h1>
               <p className="mt-3 max-w-xl leading-relaxed text-zinc-300 lg:min-h-[3.25rem]">{look.line}</p>
+              {look.recipe?.variation && <p className="mt-2 text-sm text-zinc-400">My variation: {look.recipe.variation}.</p>}
               <p className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
                 {(look.recipe || look.preset) && <CopySettings look={look} />}
                 {list.length > 0 && (

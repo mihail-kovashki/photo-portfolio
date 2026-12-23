@@ -15,6 +15,8 @@ export interface Recipe extends RecipeDetails {
   userCustom?: boolean;
   /** The recipe's own page at its source, for the credit. */
   sourceUrl?: string;
+  /** What I set differently from the published recipe, on purpose. */
+  variation?: string;
 }
 
 /** A RAW edit's develop settings that differ from a fresh import (scripts/looks.mjs). */

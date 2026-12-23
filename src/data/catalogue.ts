@@ -124,7 +124,7 @@ const WORDS: Record<string, { line: string; covers: string[] }> = {
     covers: ["kiyomizu-dera-25-dscf5598", "kiyomizu-dera-25-dscf5618", "kiyomizu-dera-25-dscf5613", "kiyomizu-dera-25-dscf5617", "kiyomizu-dera-25-dscf5607"],
   },
   "kyoto-yoru": {
-    line: "Kyoto after dark, cool and matte: slate shadows, with amber kept only in the lamps.",
+    line: "Made for Kyoto after dark, cool and matte: slate shadows, with amber kept only in the lamps.",
     covers: ["kiyomizu-dera-25-dscf5528"],
   },
   "madeira-levada": {
@@ -269,7 +269,8 @@ export function settingsText(look: LookEntry): string {
       ["High ISO NR", number(r.noiseReduction)],
       ["Clarity", number(r.clarity)],
       ["Exposure Compensation", r.exposureCompensation],
-      ["Source", r.sourceUrl],
+      ["My variation", r.variation],
+      [r.variation ? "Based on" : "Source", r.sourceUrl],
     );
   }
   if (look.preset) {

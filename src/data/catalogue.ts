@@ -252,8 +252,8 @@ export interface SameFrame {
 export const SAME_FRAMES: SameFrame[] = [
   { id: "4155", name: "Temple of Heaven, noon", aspectRatio: 1.5, versions: ["camera", "beijing-glaze", "beijing-cobalt"] },
   { id: "4369", name: "The Marble Boat, afternoon", aspectRatio: 1.5, versions: ["camera", "beijing-glaze", "beijing-cobalt"] },
-  { id: "4515", name: "Beihai from Jingshan, sunset", aspectRatio: 1.5, versions: ["camera", "beijing-lantern", "beijing-800t"] },
   { id: "4471", name: "Forbidden City, blue hour", aspectRatio: 1.5, versions: ["camera", "beijing-lantern", "beijing-800t"] },
+  { id: "4515", name: "Beihai from Jingshan, sunset", aspectRatio: 1.5, versions: ["camera", "beijing-lantern", "beijing-800t"] },
   { id: "5716", name: "Yasaka Pagoda, night", aspectRatio: 2 / 3, versions: ["beijing-lantern", "beijing-800t", "kyoto-yoru"] },
   { id: "5694", name: "Ninenzaka, night", aspectRatio: 2 / 3, versions: ["beijing-lantern", "beijing-800t", "kyoto-yoru"] },
 ];
@@ -272,6 +272,50 @@ export const roots = looksOf("film")
   })
   .filter((r) => r.grown.length > 0 || r.total > 0)
   .sort((a, b) => b.grown.length - a.grown.length || b.total - a.total);
+
+/** What an edit changed on top of its film simulation: slider names, then the rest. */
+export function changesOf(photo: Photo): string[] {
+  const edit = editOf(photo);
+  return edit ? [...edit.settings.map(([label]) => label), ...edit.more] : [];
+}
+
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
+
+/** A look's settings as plain text, named as the camera's menu or Lightroom names them. */
+export function settingsText(look: LookEntry): string {
+  const lines: [string, string | undefined][] = [];
+  const number = (n?: number) => (n === undefined ? undefined : signed(n));
+  if (look.recipe) {
+    const r = look.recipe;
+    lines.push(
+      ["Film Simulation", r.filmSimulation],
+      ["Dynamic Range", r.dynamicRange],
+      ["Grain Effect", r.grainEffect],
+      ["Color Chrome Effect", r.colorChromeEffect],
+      ["Color Chrome FX Blue", r.colorChromeFXBlue],
+      ["White Balance", r.whiteBalance],
+      ["WB Shift", r.wbShift && `R ${signed(r.wbShift[0])}, B ${signed(r.wbShift[1])}`],
+      ["Highlight", number(r.highlight)],
+      ["Shadow", number(r.shadow)],
+      ["Color", number(r.color)],
+      ["Sharpness", number(r.sharpening)],
+      ["High ISO NR", number(r.noiseReduction)],
+      ["Clarity", number(r.clarity)],
+      ["Exposure Compensation", r.exposureCompensation],
+      ["Source", r.sourceUrl],
+    );
+  }
+  if (look.preset) {
+    const { settings, hsl, grade, more } = look.preset;
+    lines.push(["Profile", look.film.name]);
+    lines.push(...settings.map(([label, value]): [string, string] => [label === "WB" ? "White Balance" : label, value]));
+    lines.push(...hsl.map(([colour, h, s, l]): [string, string] => [`HSL ${colour}`, `Hue ${signed(h)}, Sat ${signed(s)}, Lum ${signed(l)}`]));
+    for (const [label, [hue, saturation]] of [["Shadows", grade.shadow], ["Highlights", grade.highlight]] as const)
+      if (saturation > 0) lines.push([`Colour Grading ${label}`, `Hue ${hue}, Sat ${saturation}`]);
+    if (more.includes("Tone curve")) lines.push(["Tone Curve", "changed too, values not listed"]);
+  }
+  return [look.name, ...lines.filter(([, value]) => value !== undefined).map(([label, value]) => `${label}: ${value}`)].join("\n");
+}
 
 export const versionName = (v: string) => (v === "camera" ? "Camera JPEG" : (findLook(v)?.name ?? v));
 export const versionSrc = (frame: SameFrame, v: string) => `/look-frames/${frame.id}-${v}.jpg`;

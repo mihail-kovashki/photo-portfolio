@@ -23,7 +23,7 @@ export function LookThumb({ photo, list, className = "", style, large = false, r
       type="button"
       data-photo-thumb={photo.id}
       onClick={() => openPhoto(photo, list)}
-      aria-label={`Open ${photo.title || photo.placeName}`}
+      aria-label={`Open ${photo.title || photo.placeName}, photo ${list.indexOf(photo) + 1} of ${list.length}`}
       className={`relative block shrink-0 overflow-hidden rounded-lg bg-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b] ${className}`}
       style={{ aspectRatio: ratio ?? photo.aspectRatio, ...style }}
     >

@@ -9,6 +9,7 @@ import { GearModal } from "@/components/GearModal";
 import { TripIndex } from "@/components/TripIndex";
 import { Footer } from "@/components/Footer";
 import { photos, seriesPath, ALL_SERIES_ID, type Photo } from "@/data/photos";
+import { looks } from "@/data/catalogue";
 import { captureMorphOrigin } from "@/lib/photoMorph";
 import { useHistorySheet, useClearStaleSheetEntry } from "@/lib/dialog";
 
@@ -66,7 +67,8 @@ export function LooksFrame({ browse = NONE, children }: { browse?: Photo[]; chil
   const photo = useMemo(() => (photoId ? (photos.find((p) => p.id === photoId) ?? null) : null), [photoId]);
   const list = useMemo(() => {
     if (!photo) return NONE;
-    return [opened, browse].find((l) => l.includes(photo)) ?? [photo];
+    // Reloaded or shared: the page's own photos, else those of the look the photo was made with
+    return [opened, browse, ...looks.map((l) => l.photos)].find((l) => l.includes(photo)) ?? [photo];
   }, [photo, opened, browse]);
 
   const openPhoto = useCallback<OpenPhoto>((p, among) => {

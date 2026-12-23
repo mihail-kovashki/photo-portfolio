@@ -1,27 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { isUsed, roots, looksOf, lookPath, photoCount, KIND_LABEL, type LookEntry } from "@/data/catalogue";
+import { framesOf, isUsed, roots, versionSrc, looksOf, lookPath, photoCount, KIND_LABEL, type LookEntry } from "@/data/catalogue";
 import type { Photo } from "@/data/photos";
 import { LooksFrame } from "./LooksFrame";
 import { LookThumb } from "./LookThumb";
+import { PillRow } from "./PillRow";
 
 // The looks as a family tree: Fujifilm's film simulations are the roots, and what grew
 // from each hangs off it, recipes set in camera and presets made in Lightroom alike. The
 // most used branch of each root gets the room, so photos carry the page and not the names.
 
-/** Photos edited straight on a film simulation: a branch too, with the film's own page. */
-const byHand = (film: LookEntry): LookEntry => ({
+/** Photos started on a film simulation alone: a branch too, with the film's own page. */
+const fromScratch = (film: LookEntry): LookEntry => ({
   ...film,
-  name: "Edited by hand",
-  line: `Straight from ${film.name}, with no recipe or preset in between.`,
+  name: "Edited from scratch",
+  line: `Started on ${film.name} and worked out photo by photo, with no recipe or preset.`,
 });
 
 /** Named looks first, however many photos were edited without one. */
-const tree = roots.map(({ film, grown, total }) => ({
+const FEW = 5;
+const isMinor = ({ grown, total }: (typeof roots)[number]) => grown.length === 0 && total <= FEW;
+const minor = roots.filter(isMinor);
+const tree = roots.filter((r) => !isMinor(r)).map(({ film, grown, total }) => ({
   film,
   total,
-  branches: film.photos.length > 0 ? [...grown, byHand(film)] : grown,
+  branches: film.photos.length > 0 ? [...grown, fromScratch(film)] : grown,
 }));
 const unusedFilms = looksOf("film").filter((f) => !roots.some((r) => r.film === f));
 const unusedLooks = [...looksOf("recipe"), ...looksOf("preset")].filter((l) => !isUsed(l));
@@ -53,6 +57,7 @@ function LeadPhotos({ list, spread }: { list: Photo[]; spread: boolean }) {
 
 function Branch({ look, lead, last }: { look: LookEntry; lead: boolean; last: boolean }) {
   const kind = look.kind === "film" ? "" : look.recipe?.userCustom ? "My recipe · " : `${KIND_LABEL[look.kind]} · `;
+  const tests = look.photos.length === 0 ? framesOf(look) : [];
   return (
     <li className={`relative pl-7 sm:pl-12 ${lead ? "pb-8" : "py-5"}`}>
       {/* The trunk runs past every branch and stops at the last one */}
@@ -60,7 +65,7 @@ function Branch({ look, lead, last }: { look: LookEntry; lead: boolean; last: bo
       <span className={`absolute left-0 h-px w-5 bg-white/25 sm:w-9 ${lead ? "top-8" : "top-[3.25rem]"}`} aria-hidden="true" />
       <div className={lead ? "" : "grid grid-cols-[1fr_auto] items-start gap-4"}>
         <div className="min-w-0">
-          <p className="font-mono text-[11px] text-zinc-500">{kind}{photoCount(look.photos.length)}</p>
+          <p className="font-mono text-[11px] text-zinc-400">{kind}{tests.length > 0 ? "Test frames only" : photoCount(look.photos.length)}</p>
           <h3 className={`mt-0.5 font-serif tracking-tight ${lead ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>
             <Link href={lookPath(look.id)} className={`relative tap ${nameLink}`}>{look.name}</Link>
           </h3>
@@ -70,6 +75,10 @@ function Branch({ look, lead, last }: { look: LookEntry; lead: boolean; last: bo
           <div className="flex h-24 gap-1.5 sm:h-28">
             {look.photos.slice(0, 3).map((p, i) => (
               <LookThumb key={p.id} photo={p} list={look.photos} ratio={1} className={`h-full rounded-md ${i > 0 ? "hidden sm:block" : ""}`} />
+            ))}
+            {tests.slice(0, 3).map((f, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={f.id} src={versionSrc(f, look.id)} alt={`${f.name}, with ${look.name}`} className={`aspect-square h-full rounded-md object-cover ${i > 0 ? "hidden sm:block" : ""}`} />
             ))}
           </div>
         )}
@@ -88,7 +97,7 @@ export function LooksIndex() {
           Most photos here start on one of Fujifilm&apos;s film simulations. Some stop there. Others go on through a
           recipe set in the camera, or a preset of mine in Lightroom.
         </p>
-        <nav aria-label="Film simulations" className="scrollbar-none -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1.5 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:[mask-image:none]">
+        <PillRow label="Film simulations" className="mt-6">
           {tree.map(({ film, total }) => (
             <a
               key={film.id}
@@ -96,10 +105,10 @@ export function LooksIndex() {
               className="relative tap flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 pointer-coarse:py-2.5 text-sm text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
             >
               {film.name}
-              <span className="font-mono text-[11px] text-zinc-500">{total}</span>
+              <span className="font-mono text-[11px] text-zinc-400">{total}</span>
             </a>
           ))}
-        </nav>
+        </PillRow>
 
         {tree.map(({ film, branches }) => (
           <section
@@ -121,7 +130,19 @@ export function LooksIndex() {
           </section>
         ))}
 
-        <div className="mt-16 space-y-2 border-t border-white/10 pt-8 text-sm leading-relaxed text-zinc-500">
+        <div className="mt-16 space-y-2 border-t border-white/10 pt-8 text-sm leading-relaxed text-zinc-400">
+          {minor.length > 0 && (
+            <p>
+              Also used, on a few photos:{" "}
+              {minor.map(({ film, total }, i) => (
+                <span key={film.id}>
+                  {i > 0 && ", "}
+                  <Link href={lookPath(film.id)} className="text-zinc-300 underline decoration-white/30 underline-offset-4 hover:text-white">{film.name}</Link> ({total})
+                </span>
+              ))}
+              .
+            </p>
+          )}
           <p>On the camera, not used here yet: {unusedFilms.map((f) => f.name).join(", ")}.</p>
           {unusedLooks.length > 0 && (
             <p>

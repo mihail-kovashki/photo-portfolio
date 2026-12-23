@@ -69,7 +69,9 @@ function Dial({ name, readout, stops, selected, rest, step, fontSize = 10.5, ord
             const deg = i * step;
             const isOn = i === selected;
             // A half step is a bare tick, unless it's the setting: then it prints too
-            const label = stop.label ?? (isOn ? readout : undefined);
+            // over the whole numbers either side of it, so those drop to ticks
+            const besideHalfStep = Math.abs(i - selected) === 1 && stops[selected].label === undefined;
+            const label = besideHalfStep ? undefined : (stop.label ?? (isOn ? readout : undefined));
             if (!label) {
               const [x1, y1] = polar(39, deg);
               const [x2, y2] = polar(43, deg);
@@ -101,21 +103,21 @@ function Dial({ name, readout, stops, selected, rest, step, fontSize = 10.5, ord
         <circle cx="60" cy="60" r="22" fill="url(#dial-cap)" stroke="rgba(255,255,255,0.08)" />
       </svg>
       <figcaption className="text-center leading-tight">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">{name}</span>
+        <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{name}</span>
         <span className="block font-mono text-sm text-zinc-100 mt-0.5">{readout}</span>
       </figcaption>
     </figure>
   );
 }
 
-/** The Fujifilm white balance shift grid: red to the right, blue up, −9 to +9 each. */
-function WbShift({ kelvin, shift, order }: { kelvin?: string; shift: number[]; order: number }) {
+/** The Fujifilm white balance shift grid, under its mode or temperature: red to the right, blue up, −9 to +9 each. */
+function WbShift({ mode, shift, order }: { mode?: string; shift: number[]; order: number }) {
   const [r, b] = shift;
   const cell = 80 / 18;
   const x = Math.round((60 + r * cell) * 100) / 100;
   const y = Math.round((60 - b * cell) * 100) / 100;
   const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `${MINUS}${-n}` : "0");
-  const readout = [kelvin, `R\u00a0${sign(r)}\u00a0B\u00a0${sign(b)}`].filter(Boolean).join(" · ");
+  const readout = [mode, `R\u00a0${sign(r)}\u00a0B\u00a0${sign(b)}`].filter(Boolean).join(" · ");
   return (
     <figure className="flex flex-col items-center gap-2 rounded-xl bg-[#121215] border border-white/10 px-2 pt-4 pb-3">
       <svg viewBox="0 0 120 120" className="w-full max-w-[160px] aspect-square" role="img" aria-label={`White balance: ${readout}`}>
@@ -143,7 +145,7 @@ function WbShift({ kelvin, shift, order }: { kelvin?: string; shift: number[]; o
         />
       </svg>
       <figcaption className="text-center leading-tight">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">White balance</span>
+        <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">White balance</span>
         <span className="block font-mono text-sm text-zinc-100 mt-0.5">{readout}</span>
       </figcaption>
     </figure>
@@ -206,7 +208,6 @@ export function RecipeDials({ recipe, compact = false }: { recipe: RecipeDetails
   const nine = numberStops(-4, 4);
   const clarity = numberStops(-5, 5);
   const signed = (v: number) => signedLabel(v);
-  const kelvin = recipe.whiteBalance?.match(/^\S+/)?.[0];
 
   let order = 0;
   const dials: React.ReactNode[] = [];
@@ -221,7 +222,7 @@ export function RecipeDials({ recipe, compact = false }: { recipe: RecipeDetails
     step: 360 / SIMULATIONS.length,
     fontSize: 9.5,
   });
-  if (recipe.wbShift) dials.push(<WbShift key="wb" kelvin={kelvin} shift={recipe.wbShift} order={order++} />);
+  if (recipe.wbShift) dials.push(<WbShift key="wb" mode={recipe.whiteBalance} shift={recipe.wbShift} order={order++} />);
   if (recipe.dynamicRange) {
     const dr = DR.indexOf(recipe.dynamicRange.replace(/^DR/i, "").toUpperCase());
     push({ name: "Dynamic range", readout: recipe.dynamicRange, stops: DR.map((label) => ({ label })), selected: Math.max(0, dr), rest: 1, step: 36, fontSize: 9.5 });

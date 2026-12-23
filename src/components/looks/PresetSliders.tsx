@@ -7,14 +7,20 @@ import type { EditLook } from "@/data/looks";
 
 const AMBER = "#e59866";
 const toNumber = (s: string) => Number(s.replace("−", "-").replace("+", ""));
-/** Exposure runs ±5 in Lightroom but presets move it by tenths, so it's drawn on ±1. */
-const RANGE: Record<string, number> = { Exposure: 1 };
-const at = (label: string, v: number) => 50 + Math.max(-1, Math.min(1, v / (RANGE[label] ?? 100))) * 50;
+/** Exposure runs ±5 in Lightroom. Presets move it by tenths, so theirs is drawn on ±1; single
+    photos go past +2, so theirs is drawn on ±2.5. Grain only goes up from zero. */
+const PRESET_EXPOSURE = 1;
+const PHOTO_EXPOSURE = 2.5;
+const isOneSided = (label: string) => label === "Grain";
+function at(label: string, v: number, exposure: number) {
+  if (isOneSided(label)) return Math.max(0, Math.min(100, v));
+  return 50 + Math.max(-1, Math.min(1, v / (label === "Exposure" ? exposure : 100))) * 50;
+}
 
 function Track({ label, value, from }: { label: string; value: number; from?: number }) {
-  const oneSided = label === "Grain";
-  const x = oneSided ? Math.min(100, value) : at(label, value);
-  const zero = oneSided ? 0 : 50;
+  const exposure = from === undefined ? PRESET_EXPOSURE : PHOTO_EXPOSURE;
+  const x = at(label, value, exposure);
+  const zero = isOneSided(label) ? 0 : 50;
   return (
     <span className="relative block h-4" aria-hidden="true">
       <span className="absolute inset-x-0 top-1/2 h-px bg-white/15" />
@@ -24,7 +30,7 @@ function Track({ label, value, from }: { label: string; value: number; from?: nu
         style={{ left: `${Math.min(zero, x)}%`, width: `${Math.abs(x - zero)}%`, background: AMBER }}
       />
       {from !== undefined && (
-        <span className="absolute top-1/2 h-3 w-0.5 -translate-y-1/2 bg-zinc-400" style={{ left: `${at(label, from)}%` }} />
+        <span className="absolute top-1/2 h-3 w-0.5 -translate-y-1/2 bg-zinc-400" style={{ left: `${at(label, from, exposure)}%` }} />
       )}
       <span
         className="look-slide absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-[#09090b]"
@@ -40,6 +46,32 @@ const HUES: Record<string, string> = {
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 
 const ORDER = ["Exposure", "Contrast", "Highlights", "Shadows", "Whites", "Blacks", "Texture", "Clarity", "Dehaze", "Vibrance", "Saturation", "Vignette", "Grain"];
+
+/** What a preset sets beyond the sliders. The curve is only named: the site has no points for it. */
+function Beyond({ preset }: { preset: Preset }) {
+  const grade = ([["Shadows", preset.grade.shadow], ["Highlights", preset.grade.highlight]] as const).filter(([, [, saturation]]) => saturation > 0);
+  const hasCurve = preset.more.includes("Tone curve");
+  if (grade.length === 0 && !hasCurve) return null;
+  return (
+    <dl className="mt-6 text-sm">
+      {grade.map(([label, [hue, saturation]]) => (
+        <div key={label} className="flex items-center justify-between gap-4 border-t border-white/10 py-1.5">
+          <dt className="text-zinc-200">
+            <span className="mr-2.5 inline-block h-2 w-2 rounded-full" style={{ background: `hsl(${hue} 45% 55%)` }} />
+            Colour grading, {label.toLowerCase()}
+          </dt>
+          <dd className="font-mono text-xs text-zinc-100">Hue {hue} · Sat {saturation}</dd>
+        </div>
+      ))}
+      {hasCurve && (
+        <div className="flex items-center justify-between gap-4 border-t border-white/10 py-1.5">
+          <dt className="text-zinc-200">Tone curve</dt>
+          <dd className="text-xs text-zinc-400">Changed too, values not listed</dd>
+        </div>
+      )}
+    </dl>
+  );
+}
 
 /** `full` keeps a row for every slider, so switching between presets moves dots, not rows.
     `stacked` puts the colours under the sliders, for a narrow column. */
@@ -61,37 +93,42 @@ export function PresetSliders({ preset, full = false, colours = true, stacked = 
               <dt className="text-zinc-400">{label}</dt>
               <dd className="contents">
                 <Track label={label} value={toNumber(value)} />
-                <span className={`text-right font-mono text-xs ${value === "0" ? "text-zinc-600" : "text-zinc-100"}`}>{value}</span>
+                <span className={`text-right font-mono text-xs ${value === "0" ? "text-zinc-400" : "text-zinc-100"}`}>{value}</span>
               </dd>
             </div>
           );
         })}
       </dl>
-      {colours && preset.hsl.length > 0 && (
-        <table className="w-full self-start text-sm">
-          <caption className="pb-3 text-left text-zinc-400">Colours it moves</caption>
-          <thead>
-            <tr className="font-mono text-[11px] text-zinc-500">
-              <th className="pb-1 text-left font-normal"><span className="sr-only">Colour</span></th>
-              <th className="pb-1 text-right font-normal">Hue</th>
-              <th className="pb-1 text-right font-normal">Sat</th>
-              <th className="pb-1 text-right font-normal">Lum</th>
-            </tr>
-          </thead>
-          <tbody>
-            {preset.hsl.map(([colour, ...v]) => (
-              <tr key={colour} className="border-t border-white/10">
-                <th className="py-1.5 text-left font-normal text-zinc-200">
-                  <span className="mr-2.5 inline-block h-2 w-2 rounded-full" style={{ background: HUES[colour] }} />
-                  {colour}
-                </th>
-                {v.map((n, i) => (
-                  <td key={i} className={`text-right font-mono text-xs ${n ? "text-zinc-100" : "text-zinc-600"}`}>{signed(n)}</td>
+      {colours && (
+        <div>
+          {preset.hsl.length > 0 && (
+            <table className="w-full self-start text-sm">
+              <caption className="pb-3 text-left text-zinc-400">Colours it moves</caption>
+              <thead>
+                <tr className="font-mono text-[11px] text-zinc-400">
+                  <th className="pb-1 text-left font-normal"><span className="sr-only">Colour</span></th>
+                  <th className="pb-1 text-right font-normal">Hue</th>
+                  <th className="pb-1 text-right font-normal">Sat</th>
+                  <th className="pb-1 text-right font-normal">Lum</th>
+                </tr>
+              </thead>
+              <tbody>
+                {preset.hsl.map(([colour, ...v]) => (
+                  <tr key={colour} className="border-t border-white/10">
+                    <th className="py-1.5 text-left font-normal text-zinc-200">
+                      <span className="mr-2.5 inline-block h-2 w-2 rounded-full" style={{ background: HUES[colour] }} />
+                      {colour}
+                    </th>
+                    {v.map((n, i) => (
+                      <td key={i} className={`text-right font-mono text-xs ${n ? "text-zinc-100" : "text-zinc-400"}`}>{signed(n)}</td>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              </tbody>
+            </table>
+          )}
+          <Beyond preset={preset} />
+        </div>
       )}
     </div>
   );
@@ -106,7 +143,7 @@ export function ChangeSliders({ start }: { start: NonNullable<EditLook["start"]>
           <dt className="text-zinc-400">{label}</dt>
           <dd className="contents">
             {label === "White balance" ? <span /> : <Track label={label} value={toNumber(to)} from={toNumber(from)} />}
-            <span className="whitespace-nowrap text-right font-mono text-[11px] text-zinc-500">
+            <span className="whitespace-nowrap text-right font-mono text-[11px] text-zinc-400">
               {label === "White balance" ? null : <>{from} → </>}
               <span className="text-zinc-100">{to}</span>
             </span>
